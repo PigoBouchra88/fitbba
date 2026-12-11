@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitbba - Salle de Sport pour Enfants</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="entete">
+        <div class="logo-box">
+            <span class="logo-cercle">FB</span>
+            <div class="logo-texte">
+                <span class="nom-site">FIT<span class="rose">BBA</span></span>
+                <span class="sous-nom">KIDS CLUB</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="#accueil">Accueil</a>
+            <a href="#sports">Nos Sports</a>
+            <a href="#inscription">Inscription</a>
+        </nav>
+    </header>
+
+    <!-- Page 1 : Accueil propre -->
+    <section id="accueil" class="section-accueil">
+        <div class="contenu-accueil">
+            <h1>Bienvenue chez <span class="texte-rose">Fitbba</span></h1>
+            <p class="description">L'espace sportif et ludique dédié à l'épanouissement de vos enfants !</p>
+            <a href="#sports" class="bouton-accueil">Découvrir nos sports</a>
+        </div>
+    </section>
+
+    <!-- Page 2 : Les sports disponibles + Formulaire + Étoiles -->
+    <section id="sports" class="section-sports">
+        <div class="titre-section">
+            <h2>Nos Activités <span class="texte-indigo">Sportives</span></h2>
+            <p>Cliquez sur le bouton bleu de chaque sport pour découvrir ses bienfaits</p>
+        </div>
+
+        <div class="conteneur-cartes">
+            
+            <!-- 1. Basket-ball -->
+            <div class="carte-sport">
+                <div class="cadre-image">
+                    <img src="unnamed.png" alt="Basket-ball pour enfants">
+                </div>
+                <h3>Basket Kids</h3>
+                <button type="button" class="grand-bouton-indigo" onclick="ouvrirBienfait('bienfait1')">
+                    Basket-ball - Voir le bienfait
+                </button>
+                <div id="bienfait1" class="boite-bienfait">
+                    <p><strong>Bienfait :</strong> Favorise l'esprit d'équipe, la coordination des mouvements et stimule la croissance physique.</p>
+                </div>
+            </div>
+
+            <!-- 2. Boxe -->
+            <div class="carte-sport">
+                <div class="cadre-image">
+                    <img src="bif.png" alt="Boxe pour enfants">
+                </div>
+                <h3>Boxe Kids</h3>
+                <button type="button" class="grand-bouton-indigo" onclick="ouvrirBienfait('bienfait2')">
+                    Boxe - Voir le bienfait
+                </button>
+                <div id="bienfait2" class="boite-bienfait">
+                    <p><strong>Bienfait :</strong> Développe l'agilité, les réflexes, la maîtrise de soi et aide l'enfant à canaliser son énergie.</p>
+                </div>
+            </div>
+
+            <!-- 3. Karaté -->
+            <div class="carte-sport">
+                <div class="cadre-image">
+                    <img src="ni.png" alt="Karaté pour enfants">
+                </div>
+                <h3>Mini Karaté</h3>
+                <button type="button" class="grand-bouton-indigo" onclick="ouvrirBienfait('bienfait3')">
+                    Karaté - Voir le bienfait
+                </button>
+                <div id="bienfait3" class="boite-bienfait">
+                    <p><strong>Bienfait :</strong> Renforce la confiance en soi, la discipline, le respect des règles et la concentration.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Formulaire ajouté sous les trois cartes -->
+        <div class="carte-souhaits">
+            <h3>Exprimez les envies de votre enfant</h3>
+            <form id="formulaireSouhait" action="index.php" method="POST">
+                <div class="ligne-champs">
+                    <input type="text" id="prenomEnfant" name="prenom" placeholder="Prénom de l'enfant" required>
+                    <input type="number" id="ageEnfant" name="age" placeholder="Âge (ex: 7 ans)" min="3" max="16" required>
+                </div>
+                <div class="ligne-champs">
+                    <select id="sportEnfant" name="sport" required>
+                        <option value="" disabled selected>Choisissez un sport (max 10 enfants)</option>
+                        <option value="Basket">Basket</option>
+                        <option value="Boxe">Boxe</option>
+                        <option value="Karaté">Karaté</option>
+                    </select>
+                </div>
+                <button type="submit" class="bouton-principal">Envoyer son souhait</button>
+            </form>
+        </div>
+
+        <!-- Carte d'évaluation par étoiles pour donner son avis -->
+        <div class="carte-etoiles">
+            <h3>Donnez votre avis sur Fitbba</h3>
+            <p class="texte-etoiles-aide">Cliquez sur une étoile pour noter le site</p>
+
+            <div class="etoiles-ligne">
+                <span class="etoile" onclick="noterSite(1)">★</span>
+                <span class="etoile" onclick="noterSite(2)">★</span>
+                <span class="etoile" onclick="noterSite(3)">★</span>
+                <span class="etoile" onclick="noterSite(4)">★</span>
+                <span class="etoile" onclick="noterSite(5)">★</span>
+            </div>
+
+            <p id="resultatEtoiles" class="resultat-etoiles">Aucune note sélectionnée</p>
+        </div>
+    </section>
+
+    <!-- Page 3 : Inscription et horaires -->
+    <section id="inscription" class="section-infos">
+        <div class="conteneur-infos">
+            <div class="texte-infos">
+                <h2>Rejoignez la famille <span class="texte-rose">Fitbba</span></h2>
+                <p>Offrez à vos enfants un environnement sécurisé, encadré par des coachs diplômés.</p>
+                <ul class="liste-avantages">
+                    <li>Groupes adaptés par tranche d'âge (4 - 14 ans)</li>
+                    <li>Première séance d'essai gratuite</li>
+                    <li>Équipements modernes et sécurisés</li>
+                </ul>
+            </div>
+
+            <div class="carte-horaires">
+                <h3>Horaires d'ouverture</h3>
+                <p><strong>Mercredi & Samedi :</strong> 09h00 - 18h00</p>
+                <p><strong>Dimanche au Mardi :</strong> 16h00 - 19h30</p>
+                <a href="#sports" class="bouton-rose">Réserver une séance</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>© 2026 Fitbba - Salle de Sport pour Enfants. Tous droits réservés.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

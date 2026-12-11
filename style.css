@@ -1,0 +1,464 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #2B2D42;
+    background-color: #FFFFFF;
+}
+
+h1, h2, h3, .nom-site {
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* Barre de navigation */
+.entete {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #FFFFFF;
+    padding: 12px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(63, 55, 201, 0.12);
+    z-index: 1000;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-cercle {
+    background-color: #FF4D8D;
+    color: #FFFFFF;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px 12px;
+    border-radius: 50%;
+    border: 3px solid #3F37C9;
+    animation: rebondir 2s infinite;
+}
+
+.logo-texte {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.nom-site {
+    font-size: 28px;
+    font-weight: 700;
+    color: #3F37C9;
+    letter-spacing: 1px;
+}
+
+.nom-site .rose {
+    color: #FF4D8D;
+}
+
+.sous-nom {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FF4D8D;
+    letter-spacing: 2px;
+    margin-top: 2px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #3F37C9;
+    font-weight: 600;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #FF4D8D;
+}
+
+/* Page 1 : Accueil */
+.section-accueil {
+    min-height: 100vh;
+    background-image: url("ctf.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 110px 20px 40px;
+}
+
+.contenu-accueil {
+    max-width: 750px;
+    color: #FFFFFF;
+    animation: monter 1s ease;
+}
+
+.contenu-accueil h1 {
+    font-size: 54px;
+    margin-bottom: 12px;
+    text-shadow: 2px 4px 12px rgba(0, 0, 0, 0.9);
+}
+
+.texte-rose {
+    color: #FF4D8D;
+}
+
+.description {
+    font-size: 20px;
+    margin-bottom: 28px;
+    font-weight: 600;
+    text-shadow: 2px 3px 10px rgba(0, 0, 0, 0.95);
+}
+
+.bouton-accueil {
+    display: inline-block;
+    padding: 14px 30px;
+    background-color: #FF4D8D;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: 0.3s;
+}
+
+.bouton-accueil:hover {
+    background-color: #3F37C9;
+    transform: translateY(-3px);
+}
+
+/* Page 2 : Nos Sports */
+.section-sports {
+    min-height: 100vh;
+    padding: 100px 8%;
+    background-color: #FFF5F8;
+    text-align: center;
+}
+
+.titre-section h2 {
+    font-size: 40px;
+    color: #FF4D8D;
+    margin-bottom: 10px;
+}
+
+.texte-indigo {
+    color: #3F37C9;
+}
+
+.titre-section p {
+    color: #555555;
+    margin-bottom: 50px;
+}
+
+.conteneur-cartes {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.carte-sport {
+    background-color: #FFFFFF;
+    width: 310px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(63, 55, 201, 0.08);
+    transition: 0.4s;
+    border-bottom: 5px solid #3F37C9;
+}
+
+.carte-sport:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(255, 77, 141, 0.25);
+}
+
+.cadre-image {
+    width: 100%;
+    height: 220px;
+    background-color: #F8F9FA;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFE5EC;
+}
+
+.cadre-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: 0.4s;
+}
+
+.carte-sport:hover .cadre-image img {
+    transform: scale(1.08);
+}
+
+.carte-sport h3 {
+    font-size: 25px;
+    color: #3F37C9;
+    margin-bottom: 18px;
+}
+
+/* Grand bouton indigo */
+.grand-bouton-indigo {
+    width: 100%;
+    padding: 18px 20px;
+    background: linear-gradient(45deg, #3F37C9, #564FD8);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(63, 55, 201, 0.3);
+    transition: 0.3s;
+}
+
+.grand-bouton-indigo:hover {
+    background: #FF4D8D;
+    box-shadow: 0 8px 20px rgba(255, 77, 141, 0.4);
+    transform: scale(1.03);
+}
+
+/* Boite bienfait */
+.boite-bienfait {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #EEF2FF;
+    border-left: 4px solid #FF4D8D;
+    border-radius: 10px;
+    color: #251F8A;
+    font-size: 15px;
+    text-align: left;
+    animation: monter 0.5s ease;
+}
+
+/* Carte des souhaits sous les trois images */
+.carte-souhaits {
+    background-color: #FFFFFF;
+    max-width: 720px;
+    margin: 60px auto 0;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(63, 55, 201, 0.12);
+    color: #3F37C9;
+    border-top: 6px solid #FF4D8D;
+}
+
+.carte-souhaits h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.ligne-champs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 650px) {
+    .ligne-champs {
+        flex-direction: column;
+    }
+}
+
+.carte-souhaits input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #E0E7FF;
+    border-radius: 12px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.carte-souhaits input:focus {
+    border-color: #FF4D8D;
+}
+
+.bouton-principal {
+    width: 100%;
+    padding: 15px;
+    background-color: #3F37C9;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bouton-principal:hover {
+    background-color: #FF4D8D;
+    transform: translateY(-3px);
+}
+
+.texte-confirmation {
+    margin-top: 12px;
+    color: #FF4D8D;
+    font-weight: 600;
+}
+
+/* Carte des étoiles pour donner son avis */
+.carte-etoiles {
+    background-color: #FFFFFF;
+    max-width: 720px;
+    margin: 35px auto 0;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(63, 55, 201, 0.12);
+    color: #3F37C9;
+    border-top: 6px solid #3F37C9;
+}
+
+.carte-etoiles h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.texte-etoiles-aide {
+    color: #555555;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.etoiles-ligne {
+    font-size: 42px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.etoile {
+    color: #D1D5DB;
+    margin: 0 5px;
+    display: inline-block;
+    transition: 0.25s;
+}
+
+.etoile:hover {
+    transform: scale(1.2);
+    color: #FF85B3;
+}
+
+.etoile.active {
+    color: #FF4D8D;
+}
+
+.resultat-etoiles {
+    margin-top: 12px;
+    font-weight: 600;
+    color: #FF4D8D;
+    font-size: 16px;
+}
+
+/* Page 3 : Inscription et horaires */
+.section-infos {
+    padding: 100px 8%;
+    background: linear-gradient(135deg, #3F37C9, #251F8A);
+    color: #FFFFFF;
+}
+
+.conteneur-infos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.texte-infos {
+    flex: 1;
+    min-width: 300px;
+}
+
+.texte-infos h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.liste-avantages {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.liste-avantages li {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.liste-avantages li::before {
+    content: "✓ ";
+    color: #FF85B3;
+    font-weight: bold;
+}
+
+.carte-horaires {
+    background-color: #FFFFFF;
+    color: #3F37C9;
+    padding: 35px;
+    border-radius: 20px;
+    min-width: 300px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.carte-horaires h3 {
+    color: #FF4D8D;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.carte-horaires p {
+    margin-bottom: 12px;
+}
+
+.bouton-rose {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background-color: #FF4D8D;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.bouton-rose:hover {
+    background-color: #3F37C9;
+}
+
+footer {
+    background-color: #1A1663;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* Animations */
+@keyframes rebondir {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes monter {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
